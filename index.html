@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Los Desafíos de la Sociedad — Tarjetas</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f5f0e8;--paper:#fffef9;--ink:#2c2416;--dim:#7a6e5f;--line:#e0d8c8;
+  --c1:#1a7a4a;--c2:#2980b9;--c3:#8e44ad;--c4:#c0392b;--c5:#e67e22;--c6:#16a085;
+  --shadow:0 2px 8px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.06);
+}
+body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;min-height:100vh;padding:32px 16px 60px;}
+
+.header{text-align:center;max-width:720px;margin:0 auto 36px;}
+.header-label{font-family:'Inter',sans-serif;font-size:.65rem;letter-spacing:3px;text-transform:uppercase;color:var(--dim);margin-bottom:10px;}
+.header h1{font-family:'Lora',serif;font-size:clamp(1.6rem,4vw,2.4rem);font-weight:600;color:var(--ink);line-height:1.2;}
+.header p{margin-top:10px;font-size:.88rem;color:var(--dim);line-height:1.6;}
+.divider{width:60px;height:2px;background:var(--ink);margin:18px auto 0;opacity:.15;}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;max-width:1100px;margin:0 auto;}
+
+.card{background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--cc);padding:22px 20px 18px;cursor:pointer;position:relative;transition:box-shadow .2s,transform .2s;box-shadow:var(--shadow);}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+.card-num{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--cc);font-weight:600;margin-bottom:6px;}
+.card h2{font-family:'Lora',serif;font-size:1rem;font-weight:600;color:var(--ink);line-height:1.35;margin-bottom:8px;}
+.card-preview{font-size:.82rem;color:var(--dim);line-height:1.55;}
+.card-footer{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:.75rem;color:var(--cc);font-weight:600;letter-spacing:.5px;display:flex;justify-content:space-between;align-items:center;}
+.card-footer span{opacity:.5;font-size:.7rem;color:var(--dim);}
+
+.cc1{--cc:var(--c1);} .cc2{--cc:var(--c2);} .cc3{--cc:var(--c3);} .cc4{--cc:var(--c4);} .cc5{--cc:var(--c5);} .cc6{--cc:var(--c6);}
+
+.ov{position:fixed;inset:0;background:rgba(44,36,22,0.45);z-index:100;display:flex;align-items:flex-start;justify-content:center;padding:24px 16px 32px;opacity:0;pointer-events:none;transition:opacity .25s;overflow-y:auto;}
+.ov.on{opacity:1;pointer-events:all;}
+
+.modal{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--mc);width:100%;max-width:820px;margin:auto;transform:translateY(12px) scale(.98);transition:transform .28s;box-shadow:0 8px 40px rgba(0,0,0,0.15);}
+.ov.on .modal{transform:none;}
+
+.mhead{padding:22px 26px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:flex-start;gap:12px;position:sticky;top:0;background:var(--paper);z-index:5;}
+.mnum{font-size:.6rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:4px;}
+.mtitle{font-family:'Lora',serif;font-size:1.15rem;font-weight:600;color:var(--ink);}
+.mclose{background:none;border:1px solid var(--line);color:var(--dim);width:30px;height:30px;cursor:pointer;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color .2s,color .2s;}
+.mclose:hover{border-color:var(--mc);color:var(--ink);}
+
+.mbody{padding:24px 26px 36px;}
+
+.sec{margin-bottom:24px;}
+.sec-title{font-size:.65rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--line);}
+
+.def{background:#f9f6f0;border-left:3px solid var(--mc);padding:10px 14px;margin-bottom:12px;font-size:.9rem;line-height:1.65;color:var(--ink);}
+.def strong{color:var(--mc);}
+
+ul.clean{list-style:none;display:flex;flex-direction:column;gap:7px;}
+ul.clean li{display:flex;gap:10px;font-size:.88rem;line-height:1.6;color:#3a3228;}
+ul.clean li::before{content:'—';color:var(--mc);flex-shrink:0;font-weight:600;}
+ul.clean li strong{color:var(--ink);}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px;}
+@media(max-width:540px){.two{grid-template-columns:1fr;}}
+.box{background:#f9f6f0;border:1px solid var(--line);padding:13px 14px;}
+.box h4{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--mc);font-weight:600;margin-bottom:8px;}
+.box p{font-size:.85rem;line-height:1.6;color:#3a3228;}
+
+.elem-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:4px;}
+.elem-chip{border-radius:4px;border:2px solid var(--chip-color);padding:12px 10px;text-align:center;}
+.elem-chip .chip-title{font-size:.7rem;letter-spacing:1.5px;text-transform:uppercase;font-weight:700;color:var(--chip-color);margin-bottom:6px;}
+.elem-chip .chip-body{font-size:.8rem;color:var(--ink);line-height:1.45;}
+
+.highlight-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px;}
+@media(max-width:480px){.highlight-grid{grid-template-columns:1fr;}}
+.highlight-box{border-radius:4px;padding:12px;text-align:center;font-size:.82rem;line-height:1.4;font-weight:600;}
+
+.summary{background:#f0ebe0;border:1px solid #d8d0bc;padding:13px 16px;margin-top:24px;}
+.summary-label{font-size:.6rem;letter-spacing:2px;text-transform:uppercase;color:var(--dim);margin-bottom:5px;}
+.summary p{font-family:'Lora',serif;font-size:.9rem;font-style:italic;line-height:1.7;color:var(--ink);}
+
+.mc1{--mc:var(--c1);} .mc2{--mc:var(--c2);} .mc3{--mc:var(--c3);} .mc4{--mc:var(--c4);} .mc5{--mc:var(--c5);} .mc6{--mc:var(--c6);}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-label">Valores Cívicos y Éticos · Situación 3</div>
+  <h1>Los Desafíos de la Sociedad</h1>
+  <p>6 tarjetas · Haz clic para ver el contenido completo</p>
+  <div class="divider"></div>
+</div>
+
+<div class="grid">
+  <div class="card cc1" onclick="open_(0)">
+    <div class="card-num">Tarjeta 01</div>
+    <h2>Los prejuicios y los estereotipos</h2>
+    <p class="card-preview">Diferencias entre prejuicios y estereotipos. Sexo vs. género. Identidad de género y orientación sexual.</p>
+    <div class="card-footer">Ver contenido completo <span>4 conceptos clave</span></div>
+  </div>
+  <div class="card cc2" onclick="open_(1)">
+    <div class="card-num">Tarjeta 02</div>
+    <h2>Los estereotipos de género</h2>
+    <p class="card-preview">Definición, efectos en la sociedad y datos sobre inequidades de género en el mundo actual.</p>
+    <div class="card-footer">Ver contenido completo <span>3 datos globales</span></div>
+  </div>
+  <div class="card cc3" onclick="open_(2)">
+    <div class="card-num">Tarjeta 03</div>
+    <h2>Las desigualdades</h2>
+    <p class="card-preview">Desigualdad social, desarrollo humano sostenible y objetivos de desarrollo sostenible (ODS).</p>
+    <div class="card-footer">Ver contenido completo <span>3 conceptos</span></div>
+  </div>
+  <div class="card cc4" onclick="open_(3)">
+    <div class="card-num">Tarjeta 04</div>
+    <h2>Problemas medioambientales</h2>
+    <p class="card-preview">Desarrollo humano sostenible, huella ecológica e impacto del progreso tecnológico en el medioambiente.</p>
+    <div class="card-footer">Ver contenido completo <span>3 conceptos</span></div>
+  </div>
+  <div class="card cc5" onclick="open_(4)">
+    <div class="card-num">Tarjeta 05</div>
+    <h2>Vivir en paz</h2>
+    <p class="card-preview">Derecho internacional humanitario, ONG, ONGD y organismos de seguridad y defensa en España.</p>
+    <div class="card-footer">Ver contenido completo <span>4 organismos</span></div>
+  </div>
+  <div class="card cc6" onclick="open_(5)">
+    <div class="card-num">Tarjeta 06</div>
+    <h2>La empatía</h2>
+    <p class="card-preview">Definición de empatía, su importancia social y su relación con el respeto a la diversidad.</p>
+    <div class="card-footer">Ver contenido completo <span>1 concepto esencial</span></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="ov" id="ov" onclick="bgClose(event)">
+  <div class="modal mc1" id="mo">
+    <div class="mhead">
+      <div class="mhead-l">
+        <div class="mnum" id="mnum"></div>
+        <div class="mtitle" id="mtitle"></div>
+      </div>
+      <button class="mclose" onclick="close_()">✕</button>
+    </div>
+    <div class="mbody" id="mbody"></div>
+  </div>
+</div>
+
+<script>
+const D = [
+
+// ── 01 ──────────────────────────────────────────────
+{num:"Tarjeta 01",title:"Los prejuicios y los estereotipos",c:"mc1",html:`
+<div class="sec">
+  <div class="sec-title">Los prejuicios</div>
+  <div class="def">Los <strong>prejuicios</strong> son creencias firmes no justificadas, que no están basadas en información contrastada (aunque se defienden como si fueran ciertas) y que <strong>apoyan posturas injustas contra determinados colectivos o personas</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Los estereotipos</div>
+  <div class="def">Un <strong>estereotipo</strong> es una <strong>imagen simplificada de un grupo de personas</strong> asociados a la nacionalidad, a la edad, al género, al trabajo, al aspecto físico...</div>
+  <p style="font-size:.88rem;line-height:1.6;color:#3a3228;margin-top:8px">Los prejuicios y los estereotipos <strong>generan desigualdad y pueden vulnerar la dignidad de las personas</strong>.</p>
+</div>
+<div class="sec">
+  <div class="sec-title">Diferencia entre sexo y género</div>
+  <div class="two">
+    <div class="box">
+      <h4>Sexo</h4>
+      <p>Según la OMS, el sexo "son las características biológicas que definen a los seres humanos como hombre o mujer. Estos conjuntos de características biológicas tienden a diferenciar a los humanos como hombres o mujeres, pero no son mutuamente excluyentes, ya que hay individuos que poseen ambos".</p>
+    </div>
+    <div class="box">
+      <h4>Género</h4>
+      <p>Según la OMS, el género hace referencia a "los roles, las características y oportunidades definidos por la sociedad que se consideran apropiados para los hombres, las mujeres, los niños, las niñas y las personas con identidades no binarias".</p>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Identidad de género y orientación sexual</div>
+  <ul class="clean">
+    <li>La <strong>identidad de género</strong> es la manera como cada persona se define a sí misma según el género con el que se identifica, que puede ser distinto al asignado al nacer.</li>
+    <li>La <strong>orientación sexual</strong> se refiere a la atracción o que se siente hacia otra persona.</li>
+    <li>Respetar los derechos humanos implica <strong>reconocer a todas las personas, con independencia de cuál sea su identidad de género u orientación sexual</strong>.</li>
+  </ul>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Los prejuicios y estereotipos generan desigualdad y vulneran la dignidad. Es esencial distinguir entre sexo (biológico) y género (social), y respetar la identidad de género y orientación sexual de cada persona como parte de los derechos humanos.</p>
+</div>
+`},
+
+// ── 02 ──────────────────────────────────────────────
+{num:"Tarjeta 02",title:"Los estereotipos de género",c:"mc2",html:`
+<div class="sec">
+  <div class="sec-title">¿Qué es un estereotipo de género?</div>
+  <div class="def">Un <strong>estereotipo de género</strong> es una <strong>opinión generalizada</strong> que se tiene sobre las características que hombres y mujeres tienen o deberían tener y sobre las funciones que deberían desempeñar. Los estereotipos <strong>condicionan la capacidad de las personas para desarrollarse libremente</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">¿Dónde deben desmontarse?</div>
+  <p style="font-size:.88rem;line-height:1.6;color:#3a3228;margin-bottom:10px">Para avanzar como sociedad, es importante ir desmontando los estereotipos de género en los diferentes estratos sociales:</p>
+  <div class="elem-grid">
+    <div class="elem-chip" style="--chip-color:#2980b9;"><div class="chip-title">La familia</div></div>
+    <div class="elem-chip" style="--chip-color:#2980b9;"><div class="chip-title">La escuela</div></div>
+    <div class="elem-chip" style="--chip-color:#2980b9;"><div class="chip-title">Los medios de comunicación</div></div>
+    <div class="elem-chip" style="--chip-color:#2980b9;"><div class="chip-title">La cultura</div></div>
+    <div class="elem-chip" style="--chip-color:#2980b9;"><div class="chip-title">La comunidad</div></div>
+    <div class="elem-chip" style="--chip-color:#2980b9;"><div class="chip-title">Las instituciones</div></div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Inequidades hacia las mujeres en la actualidad</div>
+  <p style="font-size:.88rem;line-height:1.6;color:#3a3228;margin-bottom:10px">En la actualidad, en gran parte del mundo, todavía existen inequidades hacia las mujeres:</p>
+  <div class="highlight-grid">
+    <div class="highlight-box" style="background:#fce4ec;color:#880e4f;">En 2020, el 70% de las personas pobres del planeta eran mujeres.</div>
+    <div class="highlight-box" style="background:#e8f5e9;color:#1b5e20;">Todavía existen países que prohíben a las mujeres estudiar y trabajar.</div>
+    <div class="highlight-box" style="background:#e3f2fd;color:#0d47a1;">La violencia sexual en todas sus dimensiones la sufren, en gran medida, mujeres y niñas.</div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>Los estereotipos de género limitan la libertad de desarrollo de las personas. Deben combatirse en todos los ámbitos sociales: familia, escuela, medios, cultura, comunidad e instituciones. Las desigualdades de género siguen siendo una realidad global que afecta especialmente a las mujeres.</p>
+</div>
+`},
+
+// ── 03 ──────────────────────────────────────────────
+{num:"Tarjeta 03",title:"Las desigualdades",c:"mc3",html:`
+<div class="sec">
+  <div class="sec-title">La desigualdad social</div>
+  <div class="def">La <strong>desigualdad social</strong> es la <strong>diferencia que se produce entre personas</strong> a causa de diversos factores: sus ingresos económicos, educación, cultura, sexo, religión, etc. Impide a los países progresar y <strong>pone en peligro la paz y los derechos humanos</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">El desarrollo humano sostenible</div>
+  <div class="def">El <strong>desarrollo humano sostenible</strong> busca equilibrar el <strong>crecimiento económico, la protección del medioambiente y el bienestar social</strong>, incluyendo la reducción de las desigualdades que existen <strong>dentro de los países y entre ellos</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Objetivos de desarrollo sostenible (ODS)</div>
+  <div class="def">Los <strong>objetivos de desarrollo sostenible</strong> pretenden <strong>mejorar la calidad de vida del planeta y garantizar el bienestar de todos los seres humanos</strong>.</div>
+  <p style="font-size:.88rem;line-height:1.6;color:#3a3228;margin-top:8px">Para alcanzar los objetivos es necesaria la implicación de los diferentes estratos sociales:</p>
+  <div class="elem-grid" style="margin-top:8px">
+    <div class="elem-chip" style="--chip-color:#8e44ad;"><div class="chip-title">Los ciudadanos</div></div>
+    <div class="elem-chip" style="--chip-color:#8e44ad;"><div class="chip-title">Las empresas</div></div>
+    <div class="elem-chip" style="--chip-color:#8e44ad;"><div class="chip-title">Las administraciones</div></div>
+    <div class="elem-chip" style="--chip-color:#8e44ad;"><div class="chip-title">Los Estados</div></div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>La desigualdad social frena el progreso y pone en riesgo la paz. El desarrollo sostenible busca equilibrar economía, medioambiente y bienestar. Los ODS requieren la implicación colectiva de ciudadanos, empresas, administraciones y Estados para mejorar la calidad de vida global.</p>
+</div>
+`},
+
+// ── 04 ──────────────────────────────────────────────
+{num:"Tarjeta 04",title:"Problemas medioambientales",c:"mc4",html:`
+<div class="sec">
+  <div class="sec-title">El desarrollo humano sostenible</div>
+  <div class="def">El <strong>desarrollo humano sostenible</strong>, que supone equilibrar el crecimiento económico con la protección del medioambiente y la equidad social, incluye aspectos como la:</div>
+  <ul class="clean" style="margin-top:8px">
+    <li><strong>Búsqueda de nuevas fuentes de energía</strong>, limpias y renovables</li>
+    <li><strong>Mejora de la eficacia</strong> en la obtención de alimentos</li>
+    <li><strong>Prevención de enfermedades y catástrofes</strong></li>
+    <li><strong>Diseño de transportes de bajas emisiones</strong></li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">La huella ecológica</div>
+  <div class="def">La <strong>huella ecológica</strong> ayuda a determinar si una actividad es sostenible o no. Se obtiene a partir de restar los recursos consumidos por cada individuo, empresa o gobierno de los <strong>recursos generados por el planeta a lo largo de un año</strong>. Gracias a este cálculo podemos evaluar el impacto que tiene una actividad concreta sobre el medioambiente.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">El progreso tecnológico</div>
+  <div class="def">El <strong>progreso tecnológico</strong> produce grandes beneficios, pero también tiene consecuencias negativas para el medioambiente y para las personas:</div>
+  <div class="two" style="margin-top:8px">
+    <div class="box">
+      <h4>Contaminación ambiental</h4>
+      <p>Las industrias y el uso de combustibles fósiles generan emisiones que deterioran el aire, el agua y el suelo.</p>
+    </div>
+    <div class="box">
+      <h4>Problemas sociales</h4>
+      <p>Brecha digital, desempleo tecnológico, desigualdades en el acceso a la tecnología.</p>
+    </div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>El desarrollo sostenible implica equilibrar economía, medioambiente y equidad. La huella ecológica mide el impacto de nuestras actividades sobre el planeta. El progreso tecnológico, aunque beneficioso, genera contaminación ambiental y problemas sociales que deben abordarse.</p>
+</div>
+`},
+
+// ── 05 ──────────────────────────────────────────────
+{num:"Tarjeta 05",title:"Vivir en paz",c:"mc5",html:`
+<div class="sec">
+  <div class="sec-title">El derecho internacional humanitario</div>
+  <div class="def">El <strong>derecho internacional humanitario</strong> es el conjunto de normas admitidas por todos los países para aplicarse en conflictos armados. Su finalidad es <strong>proteger a la ciudadanía global y limitar los métodos utilizados en la guerra</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">ONG y ONGD</div>
+  <div class="two">
+    <div class="box">
+      <h4>ONG</h4>
+      <p>Las <strong>organizaciones no gubernamentales (ONG)</strong> llevan a cabo diversas iniciativas con el fin de generar un bien social en materia de derechos humanos, medioambiente, salud, educación, protección de la infancia...</p>
+    </div>
+    <div class="box">
+      <h4>ONGD</h4>
+      <p>Las <strong>organizaciones no gubernamentales para el desarrollo (ONGD)</strong> tienen como meta impulsar políticas para contribuir al desarrollo de colectivos que se encuentran excluidos o en riesgo de exclusión, así como de comunidades o regiones empobrecidas.</p>
+    </div>
+  </div>
+</div>
+<div class="sec">
+  <div class="sec-title">Organismos de seguridad y defensa en España</div>
+  <div class="def">A nivel nacional, los Estados destinan fondos públicos para costear organismos de seguridad y defensa. <strong>En España nos protegen las fuerzas de seguridad y de protección civil</strong>:</div>
+  <div class="elem-grid" style="margin-top:8px">
+    <div class="elem-chip" style="--chip-color:#e67e22;"><div class="chip-title">Cuerpos de Policía</div><div class="chip-body" style="font-size:.75rem;color:#5d4037;margin-top:4px">Protección ciudadana</div></div>
+    <div class="elem-chip" style="--chip-color:#e67e22;"><div class="chip-title">Guardia Civil</div><div class="chip-body" style="font-size:.75rem;color:#5d4037;margin-top:4px">Seguridad en zonas rurales y fronteras</div></div>
+    <div class="elem-chip" style="--chip-color:#e67e22;"><div class="chip-title">Fuerzas Armadas</div><div class="chip-body" style="font-size:.75rem;color:#5d4037;margin-top:4px">Mantener la paz e intervenir en misiones internacionales de pacificación y ayuda humanitaria</div></div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>El derecho internacional humanitario protege a la ciudadanía en conflictos armados. Las ONG generan bienestar social y las ONGD impulsan el desarrollo de comunidades empobrecidas. En España, la seguridad la garantizan la Policía, la Guardia Civil y las Fuerzas Armadas.</p>
+</div>
+`},
+
+// ── 06 ──────────────────────────────────────────────
+{num:"Tarjeta 06",title:"La empatía",c:"mc6",html:`
+<div class="sec">
+  <div class="sec-title">¿Qué es la empatía?</div>
+  <div class="def">La <strong>empatía</strong> es la <strong>capacidad de identificar, reconocer y comprender los sentimientos y las emociones de otras personas</strong>. Implica entender al otro desde su punto de vista y no desde el propio, reconociéndolo como un <strong>individuo similar a nosotros</strong>.</div>
+</div>
+<div class="sec">
+  <div class="sec-title">Importancia de la empatía</div>
+  <ul class="clean">
+    <li>Nos permite <strong>ponernos en el lugar de los demás</strong> y comprender sus experiencias y sentimientos.</li>
+    <li>Es fundamental para <strong>respetar la diversidad</strong> y reconocer a todas las personas con independencia de su origen, género, orientación sexual o cualquier otra característica.</li>
+    <li>Contribuye a construir una <strong>sociedad más justa e inclusiva</strong>, reduciendo los prejuicios y los estereotipos.</li>
+    <li>Es la base del <strong>respeto a los derechos humanos</strong>, ya que nos lleva a reconocer al otro como un igual.</li>
+  </ul>
+</div>
+<div class="sec">
+  <div class="sec-title">Empatía y desafíos sociales</div>
+  <div class="two">
+    <div class="box">
+      <h4>Frente a las desigualdades</h4>
+      <p>La empatía nos impulsa a comprometemos con la reducción de las desigualdades sociales y a apoyar iniciativas solidarias.</p>
+    </div>
+    <div class="box">
+      <h4>Frente a los estereotipos</h4>
+      <p>Comprender la perspectiva del otro ayuda a combatir los prejuicios y a no reducir a las personas a simples estereotipos.</p>
+    </div>
+  </div>
+</div>
+<div class="summary">
+  <div class="summary-label">Resumen</div>
+  <p>La empatía es la capacidad de comprender los sentimientos ajenos desde su propia perspectiva. Es esencial para respetar la diversidad, combatir los estereotipos y construir una sociedad más justa. Su práctica es la base del respeto a los derechos humanos y de la convivencia pacífica.</p>
+</div>
+`},
+
+];
+
+function open_(i){
+  const d = D[i];
+  document.getElementById('mnum').textContent = d.num;
+  document.getElementById('mtitle').textContent = d.title;
+  document.getElementById('mbody').innerHTML = d.html;
+  const mo = document.getElementById('mo');
+  mo.className = 'modal ' + d.c;
+  document.getElementById('ov').classList.add('on');
+  document.body.style.overflow = 'hidden';
+}
+function close_(){
+  document.getElementById('ov').classList.remove('on');
+  document.body.style.overflow = '';
+}
+function bgClose(e){
+  if(e.target === document.getElementById('ov')) close_();
+}
+document.addEventListener('keydown', e => { if(e.key === 'Escape') close_(); });
+</script>
+</body>
+</html>
